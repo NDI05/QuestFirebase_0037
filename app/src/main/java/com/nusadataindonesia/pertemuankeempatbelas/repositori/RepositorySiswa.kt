@@ -1,4 +1,4 @@
-package com.nusadataindonesia.pertemuankeempatbelas.repository
+package com.nusadataindonesia.pertemuankeempatbelas.repositori
 
 import com.google.firebase.firestore.DocumentSnapshot
 import com.google.firebase.firestore.FirebaseFirestore

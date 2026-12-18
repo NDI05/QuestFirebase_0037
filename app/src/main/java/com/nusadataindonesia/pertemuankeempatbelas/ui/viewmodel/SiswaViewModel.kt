@@ -10,8 +10,8 @@ import com.nusadataindonesia.pertemuankeempatbelas.modeldata.Siswa
 import com.nusadataindonesia.pertemuankeempatbelas.modeldata.UIStateSiswa
 import com.nusadataindonesia.pertemuankeempatbelas.modeldata.toDataSiswa
 import com.nusadataindonesia.pertemuankeempatbelas.modeldata.toDetailSiswa
-import com.nusadataindonesia.pertemuankeempatbelas.repository.FirebaseRepositorySiswa
-import com.nusadataindonesia.pertemuankeempatbelas.repository.RepositorySiswa
+import com.nusadataindonesia.pertemuankeempatbelas.repositori.FirebaseRepositorySiswa
+import com.nusadataindonesia.pertemuankeempatbelas.repositori.RepositorySiswa
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.launch
 
