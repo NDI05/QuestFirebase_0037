@@ -57,4 +57,13 @@ abstract class FirebaseRepositorySiswa : RepositorySiswa {
             null
         }
     }
+
+    override suspend fun editSatuSiswa(id: Long, siswa: Siswa) {
+        try {
+            val query = collection.whereEqualTo("id", id).get().await()
+            query.documents.firstOrNull()?.reference?.set(siswa)?.await()
+        } catch (e: Exception) {
+            println("Gagal Edit Data Siswa: ${e.message}")
+        }
+    }
 }
