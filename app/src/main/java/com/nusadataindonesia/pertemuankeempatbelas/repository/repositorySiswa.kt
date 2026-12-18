@@ -1,6 +1,10 @@
 package com.nusadataindonesia.pertemuankeempatbelas.repository
-import com.nusadataindonesia.pertemuankeempatbelas.modeldata.Siswa
+
+import com.google.firebase.firestore.DocumentSnapshot
 import com.google.firebase.firestore.FirebaseFirestore
+import com.google.firebase.firestore.Source
+import com.nusadataindonesia.pertemuankeempatbelas.modeldata.Siswa
+import java.util.UUID
 import kotlinx.coroutines.tasks.await
 
 interface RepositorySiswa {
@@ -11,68 +15,41 @@ interface RepositorySiswa {
     suspend fun hapusSatuSiswa(id: Long)
 }
 
-class FirebaseRepositorySiswa : RepositorySiswa {
-    private val db = FirebaseFirestore.getInstance()
+class FirebaseRepositorySiswa(
+    db: FirebaseFirestore = FirebaseFirestore.getInstance()
+) : RepositorySiswa {
     private val collection = db.collection("siswa")
 
-    override suspend fun getDataSiswa(): List<Siswa> {
-        return try {
-            collection.get().await().documents.map { doc ->
-                Siswa(
-                    doc.getLong("id") ?: 0,
-                    doc.getString("nama") ?: "",
-                    doc.getString("alamat") ?: "",
-                    doc.getString("telpon") ?: ""
-                )
-            }
-        }catch (e: Exception) {
-            emptyList()
-        }
-    }
+    override suspend fun getDataSiswa(): List<Siswa> =
+        collection.get(Source.SERVER).await().documents.map { it.toSiswa() }.sortedBy { it.nama }
 
     override suspend fun postDataSiswa(siswa: Siswa) {
-        val docRef = if (siswa.id == 0L) collection.document() else collection.document(siswa.id.toString())
-        val data = hashMapOf(
-            "id" to (siswa.id.takeIf { it != 0L } ?: docRef.id.hashCode()),
-            "nama" to siswa.nama,
-            "alamat" to siswa.alamat,
-            "telpon" to siswa.telpon
-        )
-        docRef.set(data).await()
+        val id = siswa.id.takeIf { it != 0L }
+            ?: (UUID.randomUUID().leastSignificantBits and Long.MAX_VALUE)
+        collection.document(id.toString()).set(siswa.copy(id = id)).await()
     }
 
-    override suspend fun getSatuSiswa(id: Long): Siswa? {
-        return try {
-            val query = collection.whereEqualTo("id", id).get().await()
-            query.documents.firstOrNull()?.let { doc ->
-                Siswa(
-                    id = doc.getLong("id") ?: 0,
-                    nama = doc.getString("nama") ?: "",
-                    alamat = doc.getString("alamat") ?: "",
-                    telpon = doc.getString("telpon") ?: ""
-                )
-            }
-        }catch (e: Exception) {
-            println("Gagal Baca Data Siswa: ${e.message}")
-            null
-        }
-    }
+    override suspend fun getSatuSiswa(id: Long): Siswa? = cariDokumen(id)?.toSiswa()
 
     override suspend fun editSatuSiswa(id: Long, siswa: Siswa) {
-        try {
-            val query = collection.whereEqualTo("id", id).get().await()
-            query.documents.firstOrNull()?.reference?.set(siswa)?.await()
-        } catch (e: Exception) {
-            println("Gagal Edit Data Siswa: ${e.message}")
-        }
+        val dokumen = checkNotNull(cariDokumen(id)) { "Data siswa tidak ditemukan." }
+        dokumen.reference.update(
+            mapOf("nama" to siswa.nama, "alamat" to siswa.alamat, "telpon" to siswa.telpon)
+        ).await()
     }
 
     override suspend fun hapusSatuSiswa(id: Long) {
-        try {
-            val query = collection.whereEqualTo("id", id).get().await()
-            query.documents.firstOrNull()?.reference?.delete()?.await()
-        } catch (e: Exception) {
-            println("Gagal Hapus Data Siswa: ${e.message}")
-        }
+        val dokumen = checkNotNull(cariDokumen(id)) { "Data siswa tidak ditemukan." }
+        dokumen.reference.delete().await()
     }
+
+    private suspend fun cariDokumen(id: Long): DocumentSnapshot? =
+        collection.whereEqualTo("id", id).limit(1).get(Source.SERVER).await().documents.firstOrNull()
+
+    private fun DocumentSnapshot.toSiswa() = Siswa(
+        id = getLong("id") ?: 0L,
+        nama = getString("nama").orEmpty(),
+        alamat = getString("alamat").orEmpty(),
+        telpon = getString("telpon").orEmpty()
+    )
 }
