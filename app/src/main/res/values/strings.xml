@@ -1,3 +1,25 @@
 <resources>
-    <string name="app_name">pertemuanKeempatBelas</string>
+    <string name="app_name">Data Firebase</string>
+    <string name="entry_siswa">Tambah Siswa</string>
+    <string name="back">Kembali</string>
+    <string name="nama">Nama Siswa*</string>
+    <string name="alamat">Alamat Siswa*</string>
+    <string name="telpon">Telpon Siswa*</string>
+    <string name="nama1">Nama Siswa: %1$s</string>
+    <string name="alamat1">Alamat Siswa: %1$s</string>
+    <string name="telpon1">Telpon Siswa: %1$s</string>
+    <string name="required_field">* Wajib diisi</string>
+    <string name="btn_submit">Submit</string>
+    <string name="delete">Hapus</string>
+    <string name="update">Edit</string>
+    <string name="detail_siswa">Detail Siswa</string>
+    <string name="edit_siswa">Edit Siswa</string>
+    <string name="no">Tidak</string>
+    <string name="yes">Ya</string>
+    <string name="retry">Retry</string>
+    <string name="gagal">Gagal memuat data</string>
+    <string name="loading">Memuat data siswa</string>
+    <string name="attention">Perhatian!</string>
+    <string name="tanya">Apakah yakin akan menghapus data %1$s?</string>
+    <string name="deskripsi_no_item">Tidak ada data siswa. Tap + untuk menambah data.</string>
 </resources>
