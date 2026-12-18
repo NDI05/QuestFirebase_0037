@@ -11,7 +11,7 @@ interface RepositorySiswa {
     suspend fun hapusSatuSiswa(id: Long)
 }
 
-abstract class FirebaseRepositorySiswa : RepositorySiswa {
+class FirebaseRepositorySiswa : RepositorySiswa {
     private val db = FirebaseFirestore.getInstance()
     private val collection = db.collection("siswa")
 
@@ -64,6 +64,15 @@ abstract class FirebaseRepositorySiswa : RepositorySiswa {
             query.documents.firstOrNull()?.reference?.set(siswa)?.await()
         } catch (e: Exception) {
             println("Gagal Edit Data Siswa: ${e.message}")
+        }
+    }
+
+    override suspend fun hapusSatuSiswa(id: Long) {
+        try {
+            val query = collection.whereEqualTo("id", id).get().await()
+            query.documents.firstOrNull()?.reference?.delete()?.await()
+        } catch (e: Exception) {
+            println("Gagal Hapus Data Siswa: ${e.message}")
         }
     }
 }
