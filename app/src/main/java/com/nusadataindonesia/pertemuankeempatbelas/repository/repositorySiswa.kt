@@ -14,4 +14,19 @@ interface RepositorySiswa {
 abstract class FirebaseRepositorySiswa : RepositorySiswa {
     private val db = FirebaseFirestore.getInstance()
     private val collection = db.collection("siswa")
+
+    override suspend fun getDataSiswa(): List<Siswa> {
+        return try {
+            collection.get().await().documents.map { doc ->
+                Siswa(
+                    doc.getLong("id") ?: 0,
+                    doc.getString("nama") ?: "",
+                    doc.getString("alamat") ?: "",
+                    doc.getString("telpon") ?: ""
+                )
+            }
+        }catch (e: Exception) {
+            emptyList()
+        }
+    }
 }
