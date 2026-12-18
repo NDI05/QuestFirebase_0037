@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "739704001247",
+    "project_id": "pertemuankeempatbelas",
+    "storage_bucket": "pertemuankeempatbelas.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:739704001247:android:e888bd9240e6b648c88f6a",
+        "android_client_info": {
+          "package_name": "com.nusadataindonesia.pertemuankeempatbelas"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBFnLEOCsilY4Kw8hKdEV8bOd5JG37X644"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
